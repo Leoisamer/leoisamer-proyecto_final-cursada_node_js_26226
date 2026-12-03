@@ -33,8 +33,13 @@ app.use((req, res) => {
 
 app.use(errorHandler);
 
+
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
     console.log(`Servidor funcionando en http://localhost:${PORT}`);
-});
+  });
+}
+
+export default app;
