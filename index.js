@@ -1,10 +1,11 @@
 
 
+import errorHandler from './src/middlewares/error.middleware.js';
+import productsRoutes from './src/routes/products.routes.js';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import 'dotenv/config';
 
-dotenv.config();
 
 const app = express();
 
@@ -18,11 +19,15 @@ app.get('/', (req, res) => {
     });
 });
 
+app.use('/api/products', productsRoutes);
+
 app.use((req, res) => {
     res.status(404).json({
         error: 'Ruta no encontrada'
     });
 });
+
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 
