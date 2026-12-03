@@ -1,5 +1,7 @@
 
 
+import authMiddleware from './src/middlewares/auth.middleware.js';
+import authRoutes from './src/routes/auth.routes.js';
 import errorHandler from './src/middlewares/error.middleware.js';
 import productsRoutes from './src/routes/products.routes.js';
 import express from 'express';
@@ -19,7 +21,9 @@ app.get('/', (req, res) => {
     });
 });
 
-app.use('/api/products', productsRoutes);
+app.use('/api/products', authMiddleware, productsRoutes);
+
+app.use('/auth', authRoutes);
 
 app.use((req, res) => {
     res.status(404).json({
